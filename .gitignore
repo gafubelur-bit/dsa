@@ -1,0 +1,6 @@
+# Compiled binaries and build output
+build/
+*.exe
+*.o
+*.obj
+*.out

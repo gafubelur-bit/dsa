@@ -1,0 +1,27 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Build C11 Engine (GCC)",
+      "type": "shell",
+      "command": "${workspaceFolder}/build.bat",
+      "args": [],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": ["$gcc"]
+    },
+    {
+      "label": "Run C11 Engine Server",
+      "type": "shell",
+      "command": "${workspaceFolder}/build/math_engine.exe",
+      "args": ["8080", "public"],
+      "dependsOn": "Build C11 Engine (GCC)",
+      "problemMatcher": []
+    }
+  ]
+}
