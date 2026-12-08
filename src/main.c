@@ -1,4 +1,6 @@
 #include "http_server.h"
+#include "engine_api.h"
+#include "json.h"
 #include "tokenizer.h"
 #include "shunting_yard.h"
 #include "evaluator.h"
@@ -51,12 +53,26 @@ static int run_cli_self_test(const char *expr) {
     return 0;
 }
 
+static int run_cli_json(const char *expr) {
+    JsonBuilder jb;
+    jb_init(&jb);
+    evaluate_expression_to_json(expr, &jb);
+    if (jb.data) {
+        printf("%s\n", jb.data);
+    }
+    jb_free(&jb);
+    return 0;
+}
+
 int main(int argc, char *argv[]) {
     int port = 8080;
     const char *public_dir = "public";
 
     if (argc >= 3 && strcmp(argv[1], "--eval") == 0) {
         return run_cli_self_test(argv[2]);
+    }
+    if (argc >= 3 && strcmp(argv[1], "--json") == 0) {
+        return run_cli_json(argv[2]);
     }
     if (argc >= 2) {
         int parsed = atoi(argv[1]);

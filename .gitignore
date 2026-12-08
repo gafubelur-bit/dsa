@@ -4,3 +4,5 @@ build/
 *.o
 *.obj
 *.out
+netlify/functions/engine
+netlify/functions/engine.exe

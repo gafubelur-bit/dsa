@@ -1,6 +1,8 @@
 @echo off
 setlocal EnableDelayedExpansion
 
+if exist "C:\MinGW64\bin\gcc.exe" set "PATH=C:\MinGW64\bin;%PATH%"
+
 where gcc.exe >nul 2>&1
 if errorlevel 1 (
     set "GCC_DIR="
@@ -31,6 +33,7 @@ gcc -std=c11 -Wall -Wextra -O2 -Iinclude ^
     src\evaluator.c ^
     src\expr_tree.c ^
     src\json.c ^
+    src\engine_api.c ^
     src\http_server.c ^
     -o build\math_engine.exe -lws2_32 -lm
 

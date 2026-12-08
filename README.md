@@ -22,6 +22,21 @@ A hybrid **C11 + HTML5/CSS3/JS** educational application where all data structur
 4. Run `build\math_engine.exe 8080 public` (or run the VS Code task **Run C11 Engine Server**).
 5. Open `http://127.0.0.1:8080` in your browser.
 
+## Deploy to Netlify
+
+The Netlify build compiles the C11 engine for its Linux runtime, publishes the
+`public/` frontend, and packages the compiled engine with the serverless
+functions.
+
+1. Push this repository to GitHub and import it in Netlify using **Add new
+   site → Import an existing project**.
+2. Keep the build settings from `netlify.toml` (build command
+   `bash netlify/build.sh`, publish directory `public`).
+3. Deploy. Netlify rebuilds the C engine and functions on each push.
+
+The `/api/health` and `/api/evaluate` routes are handled by Netlify Functions;
+no separate C server or environment variables are needed.
+
 ### Quick CLI Self-Test Mode
 ```powershell
 .\build\math_engine.exe --eval "3 + 4 * 2 / (1 - 5)^2"
