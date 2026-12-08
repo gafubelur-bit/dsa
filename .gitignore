@@ -6,3 +6,6 @@ build/
 *.out
 netlify/functions/engine
 netlify/functions/engine.exe
+
+# Local Netlify folder
+.netlify
